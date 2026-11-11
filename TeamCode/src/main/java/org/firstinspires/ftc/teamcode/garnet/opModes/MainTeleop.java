@@ -5,7 +5,6 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.HardwareMap;
 
 import org.firstinspires.ftc.teamcode.garnet.hardware.Intake;
 import org.firstinspires.ftc.teamcode.garnet.hardware.OutTake;
@@ -40,6 +39,8 @@ public class MainTeleop extends OpMode {
         //              aka >>>>>>>>INPUTS!!!!!!<<<<<<
         boolean startIntake = gamepad1.a;
         boolean startFlyWheel = gamepad1.b;
+        boolean raiseHood = gamepad1.dpad_up;
+        boolean lowerHood = gamepad1.dpad_down;
         //dont worry guys, im gonna make a thing to do this better and stuff for flywheel going in a better way or smth idk
 
         //all this vvv could prolly be put in movement but like, whose checking, and its inputs
@@ -56,12 +57,12 @@ public class MainTeleop extends OpMode {
 
         // doing moving stuff and stuff
         //           aka >>>OUPUTS!!!!<<<<<
-        if(startIntake){
-            intake.SpinUpIntake(500.0,0.5);
-        }
-        if(startFlyWheel){
-            outTake.SpinUpFlywheel(1000.0,0.5);
-        }
+        if(startIntake){intake.RunIntake(500.0);}
+
+        if(startFlyWheel){outTake.SpinUpFlywheel(1000.0,0.5);}
+
+        if(raiseHood) {outTake.MoveHood(5.0);
+        } else if(lowerHood) {outTake.MoveHood(-5.0);}
 
         //robot can move so uh
         //   >>>>>>MOVEMENT!!!!<<<<<<<

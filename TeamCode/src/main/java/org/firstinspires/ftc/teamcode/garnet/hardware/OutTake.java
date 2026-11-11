@@ -11,14 +11,21 @@ public class OutTake {
     public GarnetServo hoodServo;
     public GarnetMotor flyWheelMotor;
 
+    public double hoodAngle;
     public OutTake(HardwareMap hardwareMap){
         hoodServo = new GarnetServo(hardwareMap, hoodServoName);
         flyWheelMotor = new GarnetMotor(hardwareMap, flyWheelMotorName);
     }
 
     public void SetHoodAngle(double angle){
+        this.hoodAngle = angle;
         hoodServo.SetPosition(angle);
     }
+    public void MoveHood(double value){
+        this.hoodAngle += value;
+        hoodServo.SetPosition(this.hoodAngle);
+    }
+
 
     public boolean SpinUpFlywheel(Double TargetRPM, double ErrorMargin){
 
