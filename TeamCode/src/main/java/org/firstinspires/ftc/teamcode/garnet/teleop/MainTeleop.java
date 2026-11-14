@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.garnet.opModes;
+package org.firstinspires.ftc.teamcode.garnet.teleop;
 
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.Follower;
@@ -78,7 +78,5 @@ public class MainTeleop extends OpMode {
         follower.update();
 
     }
-
     //hardware class names
-
 }

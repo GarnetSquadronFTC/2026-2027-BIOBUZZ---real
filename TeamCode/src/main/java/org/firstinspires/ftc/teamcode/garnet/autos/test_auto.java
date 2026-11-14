@@ -1,5 +1,5 @@
 
-package org.firstinspires.ftc.teamcode.garnet.Autos;
+package org.firstinspires.ftc.teamcode.garnet.autos;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;

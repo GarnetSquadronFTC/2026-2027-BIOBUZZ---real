@@ -12,7 +12,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 public class GarnetMotor {
     DcMotorEx motor;
 
-    //enums cause i can ig, if you dont like it you can just look away
+    //enums cause i can ig, if you don't like it you can just look away
 
 
     public GarnetMotor(HardwareMap hardwareMap, String name){
@@ -33,8 +33,8 @@ public class GarnetMotor {
      * @param velocity as target rpm
      */
     public boolean setVelocity(Double velocity){
-        double rpmtVel = (velocity*(2*Math.PI))/60;
-        motor.setVelocity(rpmtVel, AngleUnit.RADIANS);
+        double rpmVel = (velocity*(2*Math.PI))/60;
+        motor.setVelocity(rpmVel, AngleUnit.RADIANS);
         motor.setVelocityPIDFCoefficients(0.1,0,0,0);
         return false;
     }

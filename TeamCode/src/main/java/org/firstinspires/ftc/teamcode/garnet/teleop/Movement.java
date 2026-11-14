@@ -1,11 +1,10 @@
-package org.firstinspires.ftc.teamcode.garnet.opModes;
+package org.firstinspires.ftc.teamcode.garnet.teleop;
 
 import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.Servo;
 
-import org.firstinspires.ftc.teamcode.garnet.hardware.GarnetMotor;
 import org.firstinspires.ftc.teamcode.garnet.hardware.GarnetServo;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
