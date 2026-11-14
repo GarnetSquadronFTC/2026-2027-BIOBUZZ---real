@@ -59,7 +59,7 @@ public class MainTeleop extends OpMode {
         //           aka >>>OUPUTS!!!!<<<<<
         if(startIntake){intake.RunIntake(500.0);}
 
-        if(startFlyWheel){outTake.SpinUpFlywheel(1000.0,0.5);}
+        if(startFlyWheel){outTake.RunFlywheel(1000.0,0.5);}
 
         if(raiseHood) {outTake.MoveHood(5.0);
         } else if(lowerHood) {outTake.MoveHood(-5.0);}
@@ -70,11 +70,11 @@ public class MainTeleop extends OpMode {
 
 
 
-        //logging n'stuff for telemetry
+        //logging and stuff for telemetry
         //     >>>>>TELEMETRY!!!<<<<<<<
 
 
-        //maybe i could keep .update at the end, keep that in mind
+        //maybe I could keep .update at the end, keep that in mind
         follower.update();
 
     }
