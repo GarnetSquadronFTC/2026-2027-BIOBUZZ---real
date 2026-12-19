@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 public class Intake {
     //hardware names
     public String IntakeName = "intakeMotor";
-    public String TransferName = "transferMotor";
+//    public String TransferName = "transferMotor";
 
     //hardware variables
     public GarnetMotor intakeMotor;
@@ -16,14 +16,20 @@ public class Intake {
 
     public Intake(HardwareMap hardwareMap){
         intakeMotor = new GarnetMotor(hardwareMap, IntakeName);
-        transferMotor = new GarnetMotor(hardwareMap, TransferName);
+//        transferMotor = new GarnetMotor(hardwareMap, TransferName);
 
         intakeMotor.setDirection(DcMotorSimple.Direction.REVERSE);
-        transferMotor.setDirection(DcMotorSimple.Direction.REVERSE);
     }
 
-    public void RunIntake(Double TargetRPM){
-        intakeMotor.setVelocity(TargetRPM);
-        transferMotor.setVelocity(TargetRPM);
+    public void RunIntake(){
+        intakeMotor.setPower(-1.0);
+//        transferMotor.setVelocity(TargetRPM);
+    }
+    public void RunRevIntake(){
+        intakeMotor.setPower(1.0);
+//        transferMotor.setVelocity(TargetRPM);
+    }
+    public void StopIntake(){
+        intakeMotor.setPower(0.0);
     }
 }

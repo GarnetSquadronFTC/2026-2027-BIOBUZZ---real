@@ -17,6 +17,7 @@ public class GarnetMotor {
 
     public GarnetMotor(HardwareMap hardwareMap, String name){
         motor = hardwareMap.get(DcMotorEx.class, name);
+
     }
 
     public void setPower(Double power){
@@ -33,9 +34,8 @@ public class GarnetMotor {
      * @param velocity as target rpm
      */
     public boolean setVelocity(Double velocity){
-        double rpmVel = (velocity*(2*Math.PI))/60;
-        motor.setVelocity(rpmVel, AngleUnit.RADIANS);
-        motor.setVelocityPIDFCoefficients(0.1,0,0,0);
+        motor.setVelocity(velocity*6, AngleUnit.DEGREES);
+        motor.setVelocityPIDFCoefficients(0,0,0,0);
         return false;
     }
 
@@ -46,6 +46,8 @@ public class GarnetMotor {
         return motor.getVelocity();
     }
     public Double GetRpm(){
-        return (motor.getVelocity(AngleUnit.RADIANS)*60)/2*Math.PI;
+        return (motor.getVelocity(AngleUnit.DEGREES));
     }
+
+
 }

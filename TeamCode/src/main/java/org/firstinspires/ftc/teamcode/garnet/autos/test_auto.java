@@ -25,7 +25,7 @@ public class test_auto extends LinearOpMode {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose start = poseFactory.of(0, 0, 90);
-    private final Pose path1 = poseFactory.of(0, 0.5, 90);
+    private final Pose path1 = poseFactory.of(0, 0.2, 90);
 
     // Autonomous routine
     public Command autoRoutine() {

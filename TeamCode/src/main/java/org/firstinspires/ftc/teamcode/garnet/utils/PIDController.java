@@ -33,7 +33,13 @@ public class PIDController {
         this.target = target;
         this.integral = 0.0;
         this.prevError = 0.0;
+    {
+
     }
+    }
+//    public double getTarget(){
+//
+//    }
 
     public double calculate(double currentValue) {
         double time = this.timer.milliseconds();
@@ -52,4 +58,6 @@ public class PIDController {
 
         return output;
     }
+
+
 }
